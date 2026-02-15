@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>anonimatos000001 - SCP Terminal</title>
+<style>
+body { background-color:black; color:#00ff00; font-family: "Courier New", monospace; line-height:1.5em; padding:20px; }
+#terminal { white-space: pre-wrap; max-width:800px; margin:auto; }
+.cursor { display:inline-block; background-color:#00ff00; width:10px; animation: blink 1s infinite; margin-left:2px; }
+@keyframes blink { 0%,50%,100%{background-color:#00ff00;} 25%,75%{background-color:black;} }
+.box { border:1px solid #00ff00; padding:20px; margin:20px auto; max-width:600px; }
+button { background:black; color:#00ff00; border:1px solid #00ff00; padding:10px 20px; cursor:pointer; }
+button:hover { background:#00ff00; color:black; }
+</style>
+</head>
+<body>
+
+<div id="terminal"></div>
+<div class="cursor"></div>
+
+<div class="box">
+    <h2>Discord</h2>
+    <p>Junte-se ao nosso servidor:</p>
+    <a href="https://discord.gg/6BWpGgps" target="_blank">
+        <button>Entrar no Discord</button>
+    </a>
+</div>
+
+<script>
+const terminal = document.getElementById('terminal');
+const lines = [
+    "Initializing SCP Terminal...",
+    "Access Granted to: anonimatos000001",
+    "Loading Secure Files...",
+    "███ SCP-173 ███ Euclidean Containment Protocols Active",
+    "███ SCP-096 ███ Redacted Entries Found",
+    "███ SCP-049 ███ Quarantine Protocols Engaged",
+    "Reminder: Always practice ethical hacking.",
+    "Privacy and Security > Knowledge",
+    "End of Report."
+];
+let i=0,j=0,currentLine='';
+let speed=50;
+function typeLine() {
+    if(i<lines.length){
+        if(j<lines[i].length){
+            currentLine += lines[i][j];
+            terminal.innerText = currentLine;
+            j++;
+            setTimeout(typeLine,speed);
+        } else {
+            currentLine+='\n';
+            terminal.innerText = currentLine;
+            i++;
+            j=0;
+            setTimeout(typeLine,speed);
+        }
+    }
+}
+typeLine();
+</script>
+
+</body>
+</html>
